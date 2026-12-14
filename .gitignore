@@ -12,6 +12,7 @@ __pycache__/
 venv/
 ENV/
 .env
+backend/dev-outbox/
 
 # Logs & OS
 npm-debug.log*

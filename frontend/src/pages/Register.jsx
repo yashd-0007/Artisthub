@@ -68,7 +68,7 @@ export const Register = () => {
   return (
     <div className="min-h-[calc(100vh-140px)] flex items-center justify-center px-4 py-12 bg-hero-glow">
       <div className="w-full max-w-lg">
-        
+
         {/* Header */}
         <div className="text-center mb-8">
           <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-surface border border-accent/40 text-accent-text mb-4 shadow-sm">
@@ -84,7 +84,7 @@ export const Register = () => {
 
         {/* Card */}
         <div className="bg-surface border border-line rounded-card p-6 sm:p-8 shadow-warm">
-          
+
           {/* Role selection toggle (4 public roles) */}
           <div className="mb-6">
             <label className="block text-xs font-semibold text-muted mb-2">
@@ -101,11 +101,10 @@ export const Register = () => {
                   key={opt.id}
                   type="button"
                   onClick={() => setRole(opt.id)}
-                  className={`p-3 rounded-2xl text-left border transition-all cursor-pointer ${
-                    role === opt.id
-                      ? 'border-accent bg-accent/15 text-ink shadow-xs'
-                      : 'border-line bg-surface-2 text-muted hover:border-line/80'
-                  }`}
+                  className={`p-3 rounded-2xl text-left border transition-all cursor-pointer ${role === opt.id
+                    ? 'border-accent bg-accent/15 text-ink shadow-xs'
+                    : 'border-line bg-surface-2 text-muted hover:border-line/80'
+                    }`}
                 >
                   <div className="font-serif font-bold text-sm mb-0.5 text-ink">{opt.title}</div>
                   <div className="text-[11px] text-muted font-light leading-snug">{opt.desc}</div>

@@ -108,7 +108,7 @@ export const PlanSelectionModal = ({ isOpen, onClose, role = 'artist', title, su
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/70 backdrop-blur-sm animate-fade-in">
       <div className="relative w-full max-w-4xl bg-surface rounded-3xl border border-line shadow-2xl p-6 sm:p-8 max-h-[90vh] overflow-y-auto">
-        
+
         {/* Header */}
         <div className="flex items-start justify-between pb-6 border-b border-line">
           <div>
@@ -142,9 +142,8 @@ export const PlanSelectionModal = ({ isOpen, onClose, role = 'artist', title, su
             aria-label={t('pricing.toggleBilling', 'Toggle billing cycle')}
           >
             <span
-              className={`inline-block h-4 w-4 transform rounded-full bg-accent shadow-sm transition duration-200 mt-0.5 ${
-                billingCycle === 'yearly' ? 'translate-x-5 bg-maroon' : 'translate-x-1'
-              }`}
+              className={`inline-block h-4 w-4 transform rounded-full bg-accent shadow-sm transition duration-200 mt-0.5 ${billingCycle === 'yearly' ? 'translate-x-5 bg-maroon' : 'translate-x-1'
+                }`}
             />
           </button>
           <div className="flex items-center gap-1.5">
@@ -175,11 +174,10 @@ export const PlanSelectionModal = ({ isOpen, onClose, role = 'artist', title, su
               return (
                 <div
                   key={plan.id}
-                  className={`flex flex-col rounded-2xl border p-5 transition-all ${
-                    isPopular
-                      ? 'border-accent bg-surface-2 ring-2 ring-accent/30 shadow-md'
-                      : 'border-line bg-surface hover:border-accent/40'
-                  }`}
+                  className={`flex flex-col rounded-2xl border p-5 transition-all ${isPopular
+                    ? 'border-accent bg-surface-2 ring-2 ring-accent/30 shadow-md'
+                    : 'border-line bg-surface hover:border-accent/40'
+                    }`}
                 >
                   <div className="mb-4">
                     <div className="flex items-center justify-between">

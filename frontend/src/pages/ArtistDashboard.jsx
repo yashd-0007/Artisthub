@@ -6,19 +6,19 @@ import { Button } from '../components/common/Button';
 import { Badge } from '../components/common/Badge';
 import { ProfileBuilderModal } from '../components/artist/ProfileBuilderModal';
 import { MediaUploadModal } from '../components/common/MediaUploadModal';
-import { 
-  Sparkles, 
-  Eye, 
-  Bookmark, 
-  Mail, 
-  MapPin, 
-  Languages, 
-  Clapperboard, 
-  Upload, 
-  CheckCircle2, 
-  AlertCircle, 
-  ExternalLink, 
-  Film, 
+import {
+  Sparkles,
+  Eye,
+  Bookmark,
+  Mail,
+  MapPin,
+  Languages,
+  Clapperboard,
+  Upload,
+  CheckCircle2,
+  AlertCircle,
+  ExternalLink,
+  Film,
   FileText,
   Calendar,
   Play,
@@ -151,7 +151,7 @@ export const ArtistDashboard = () => {
   const confirmDeleteMedia = async () => {
     if (!artist || !mediaToDelete) return;
     const newMedia = (artist.media || []).filter(m => m.url !== mediaToDelete.url);
-    
+
     // If deleting current avatar, reset to next available photo
     let newAvatar = artist.avatar;
     if (artist.avatar === mediaToDelete.url) {
@@ -196,7 +196,7 @@ export const ArtistDashboard = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-      
+
       {/* Top Banner / Welcome */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-6 sm:p-8 rounded-card bg-surface border border-line shadow-warm">
         <div className="flex items-center gap-5">
@@ -330,9 +330,8 @@ export const ArtistDashboard = () => {
                 {checklist.map((item) => (
                   <div
                     key={item.key}
-                    className={`p-2.5 rounded-xl border flex items-start gap-2 ${
-                      item.completed ? 'bg-emerald-50/50 border-emerald-200 text-emerald-900' : 'bg-surface border-line text-muted'
-                    }`}
+                    className={`p-2.5 rounded-xl border flex items-start gap-2 ${item.completed ? 'bg-emerald-50/50 border-emerald-200 text-emerald-900' : 'bg-surface border-line text-muted'
+                      }`}
                   >
                     {item.completed ? (
                       <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0 mt-0.5" />
@@ -389,7 +388,7 @@ export const ArtistDashboard = () => {
 
       {/* Main Studio Feeds */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        
+
         {/* Left Column: Recent Auditions / Inquiries Feed */}
         <div className="lg:col-span-2 space-y-6">
           <div className="bg-surface border border-line rounded-card p-6 shadow-warm">
@@ -501,7 +500,7 @@ export const ArtistDashboard = () => {
 
         {/* Right Column: Profile Craft Details & Media Assets */}
         <div className="space-y-6">
-          
+
           <div className="bg-surface border border-line rounded-card p-6 shadow-warm space-y-4">
             <h3 className="font-serif text-lg font-bold text-ink pb-2 border-b border-line">
               {t('artist.craftDetailsTitle', 'Craft Details')}
@@ -553,7 +552,7 @@ export const ArtistDashboard = () => {
                       const updated = await api.updateMyProfile({ allow_dossier_export: val });
                       setArtist(updated);
                       showToast(val ? t('artist.dossierEnabledToast', 'Included in producer shortlist dossiers') : t('artist.dossierDisabledToast', 'Opted out of producer dossier exports'), 'info');
-                    } catch (err) {}
+                    } catch (err) { }
                   }}
                   className="rounded border-line text-accent focus:ring-accent"
                 />
@@ -593,11 +592,10 @@ export const ArtistDashboard = () => {
                         return (
                           <div
                             key={idx}
-                            className={`relative rounded-2xl overflow-hidden border transition-all p-3 space-y-2.5 ${
-                              isPrimary
-                                ? 'bg-amber-500/5 border-accent shadow-sm'
-                                : 'bg-surface-2 border-line hover:border-line/90'
-                            }`}
+                            className={`relative rounded-2xl overflow-hidden border transition-all p-3 space-y-2.5 ${isPrimary
+                              ? 'bg-amber-500/5 border-accent shadow-sm'
+                              : 'bg-surface-2 border-line hover:border-line/90'
+                              }`}
                           >
                             {/* Card Image Frame (4:5 Ratio) */}
                             <div className="relative aspect-[4/5] w-full rounded-xl overflow-hidden bg-black/10 border border-line/60">
@@ -628,7 +626,7 @@ export const ArtistDashboard = () => {
                                 <span className="text-xs font-semibold text-ink truncate flex-1" title={img.title}>
                                   {img.title || t('artist.photoFallbackTitle', 'Photo {{num}}', { num: formatNumber(idx + 1) })}
                                 </span>
-                                
+
                                 {/* Reorder Buttons */}
                                 <div className="flex items-center gap-1 flex-shrink-0">
                                   <button
@@ -710,7 +708,7 @@ export const ArtistDashboard = () => {
                             </div>
                             <span className="text-xs font-medium text-ink truncate">{asset.title || asset.type}</span>
                           </div>
-                          
+
                           <div className="flex items-center gap-2">
                             <a
                               href={asset.url}

@@ -10,18 +10,18 @@ import { Lightbox } from '../components/common/Lightbox';
 import { ImageWithFallback } from '../components/common/ImageWithFallback';
 import { TranslatableText } from '../components/common/TranslatableText';
 import { getOptimizedImageUrl } from '../utils/imageUrl';
-import { 
-  MapPin, 
-  Languages, 
-  Calendar, 
-  Clapperboard, 
-  Film, 
-  Sparkles, 
-  Bookmark, 
-  Mail, 
-  Flag, 
-  ChevronLeft, 
-  CheckCircle2, 
+import {
+  MapPin,
+  Languages,
+  Calendar,
+  Clapperboard,
+  Film,
+  Sparkles,
+  Bookmark,
+  Mail,
+  Flag,
+  ChevronLeft,
+  CheckCircle2,
   ExternalLink,
   Share2,
   Play,
@@ -141,9 +141,9 @@ export const PublicArtistProfile = ({ selfOnly = false }) => {
     setShortlistLoading(true);
     try {
       await api.addToShortlist(
-        selectedRole, 
-        artist.id || id, 
-        'Shortlisted', 
+        selectedRole,
+        artist.id || id,
+        'Shortlisted',
         'Shortlisted directly from public portfolio'
       );
       setShortlistSuccess(true);
@@ -182,7 +182,7 @@ export const PublicArtistProfile = ({ selfOnly = false }) => {
 
   const theatreCredits = artist.experiences?.filter(e => e.type === 'theatre') || [];
   const screenCredits = artist.experiences?.filter(e => e.type !== 'theatre') || [];
-  
+
   // Separate media types
   const imageMedia = (artist.media || []).filter(m => m.type === 'image' || !m.type);
   const videoMedia = (artist.media || []).filter(m => m.type === 'video');
@@ -194,7 +194,7 @@ export const PublicArtistProfile = ({ selfOnly = false }) => {
 
   return (
     <div className="pb-32">
-      
+
       {/* Top Back Nav + Producer Preview Bar */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 flex flex-wrap items-center justify-between gap-3">
         <Link
@@ -227,7 +227,7 @@ export const PublicArtistProfile = ({ selfOnly = false }) => {
       {/* Cinematic Hero Reel & Portrait Header */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
         <div className="relative rounded-card overflow-hidden border border-line bg-surface shadow-warm">
-          
+
           {/* Cover Backdrop (1600px High-Res with Face/Auto Crop) */}
           <div className="relative h-64 sm:h-80 w-full overflow-hidden bg-surface-2">
             <img
@@ -241,7 +241,7 @@ export const PublicArtistProfile = ({ selfOnly = false }) => {
 
           {/* Profile Identity Bar */}
           <div className="relative px-6 sm:px-10 pb-8 -mt-20 flex flex-col md:flex-row md:items-end justify-between gap-6">
-            
+
             <div className="flex flex-col sm:flex-row sm:items-end gap-6">
               {/* Portrait (4:5 Aspect Ratio) */}
               <div className="relative w-36 sm:w-44 aspect-[4/5] rounded-2xl overflow-hidden border-2 border-line shadow-warm flex-shrink-0 bg-surface-2">
@@ -337,10 +337,10 @@ export const PublicArtistProfile = ({ selfOnly = false }) => {
       {/* Main Profile Grid: Bio, Media Gallery & Credits Timeline */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          
+
           {/* Left Column: Biography & Experience Timeline */}
           <div className="lg:col-span-2 space-y-8">
-            
+
             {/* Bio Card (user-written bio preserved with on-demand Translate button) */}
             <div className="p-6 sm:p-8 rounded-card bg-surface border border-line shadow-warm space-y-4">
               <h2 className="font-serif text-xl font-bold text-ink">
@@ -437,7 +437,7 @@ export const PublicArtistProfile = ({ selfOnly = false }) => {
 
           {/* Right Column: Media Gallery & Highlights */}
           <div className="space-y-8">
-            
+
             {/* Media Gallery Card */}
             <div className="p-6 sm:p-8 rounded-card bg-surface border border-line shadow-warm space-y-4">
               <div className="flex items-center justify-between">
@@ -658,9 +658,9 @@ export const PublicArtistProfile = ({ selfOnly = false }) => {
                   <Button variant="ghost" size="sm" onClick={() => setShortlistModalOpen(false)}>
                     {t('common.cancel', 'Cancel')}
                   </Button>
-                  <Button 
-                    variant="primary" 
-                    size="sm" 
+                  <Button
+                    variant="primary"
+                    size="sm"
                     disabled={shortlistLoading || !producerRoles.length}
                     onClick={handleShortlistConfirm}
                   >
