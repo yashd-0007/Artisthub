@@ -1,0 +1,664 @@
+{
+  "info": {
+    "_postman_id": "a93b4567-89ab-4cde-8f01-23456789abcd",
+    "name": "ArtistHub Production API",
+    "description": "Comprehensive Postman collection for ArtistHub - Regional Performing Arts & Media Casting Platform (FastAPI + MongoDB). Includes authentication tokens, roles (artist, producer, admin), filtering, Casting Copilot, and media uploads.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000/api/v1",
+      "type": "string"
+    },
+    {
+      "key": "artistToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "producerToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "adminToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "teacherToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "venueToken",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Authentication",
+      "item": [
+        {
+          "name": "Register Artist",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"new.artist@example.com\",\n  \"name\": \"Rutuja Kadam\",\n  \"password\": \"Password123!\",\n  \"role\": \"artist\",\n  \"city\": \"Pune\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "Register Producer",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"producer@kokanfilms.in\",\n  \"name\": \"Kokan Talkies\",\n  \"password\": \"Password123!\",\n  \"role\": \"producer\",\n  \"city\": \"Mumbai\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "Login - Artist (Tanvi Kulkarni)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"tanvi.kulkarni@example.com\",\n  \"password\": \"Password123!\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Login - Producer (Aura Motion Pictures)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"producer@auramotion.in\",\n  \"password\": \"Password123!\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Login - Platform Admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@artisthub.in\",\n  \"password\": \"AdminSecret123!\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Get Current User Profile (Me)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{artistToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "me"]
+            }
+          }
+        },
+        {
+          "name": "Change Password",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{artistToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"current_password\": \"Password123!\",\n  \"new_password\": \"NewPassword123!\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth/change-password",
+              "host": ["{{baseUrl}}"],
+              "path": ["auth", "change-password"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Artists & Directory",
+      "item": [
+        {
+          "name": "Platform Aggregate Stats",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/artists/stats",
+              "host": ["{{baseUrl}}"],
+              "path": ["artists", "stats"]
+            }
+          }
+        },
+        {
+          "name": "Browse Artists (Filtered)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/artists/browse?profession=Actor&city=Pune&page=1&limit=10&sort_by=completeness",
+              "host": ["{{baseUrl}}"],
+              "path": ["artists", "browse"],
+              "query": [
+                { "key": "profession", "value": "Actor" },
+                { "key": "city", "value": "Pune" },
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" },
+                { "key": "sort_by", "value": "completeness" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get My Artist Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{artistToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/artists/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["artists", "me"]
+            }
+          }
+        },
+        {
+          "name": "Update My Artist Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{artistToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"headline\": \"Experimental Marathi theatre lead & screen performer\",\n  \"bio\": \"Over 8 years of intensive stagecraft in Pune and Mumbai.\",\n  \"city\": \"Pune\",\n  \"professions\": [\"Actor\", \"Theatre Artist\"],\n  \"skills\": [\"Classical Monologue\", \"Physical Theatre\", \"Vocal Modulations\"],\n  \"languages\": [\"Marathi\", \"Hindi\", \"English\"],\n  \"availability\": \"Available Immediately\",\n  \"visibility\": \"public\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/artists/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["artists", "me"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Projects & Roles",
+      "item": [
+        {
+          "name": "List Producer Projects",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{producerToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/projects/",
+              "host": ["{{baseUrl}}"],
+              "path": ["projects", ""]
+            }
+          }
+        },
+        {
+          "name": "Create Project with Casting Roles",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{producerToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Ghatkopar Chronicles\",\n  \"type\": \"Web Series\",\n  \"description\": \"Crime investigation in Central Mumbai precinct.\",\n  \"location\": \"Mumbai\",\n  \"roles\": [\n    {\n      \"title\": \"Inspector Shinde (Lead Male)\",\n      \"requirement_text\": \"Experienced theatre or film actor with authentic Mumbai dialect.\",\n      \"gender_preference\": \"Male\",\n      \"age_min\": 35,\n      \"age_max\": 48,\n      \"languages\": [\"Marathi\", \"Hindi\"],\n      \"skills\": [\"Action & Stunts\"],\n      \"locations\": [\"Mumbai\"]\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/projects/",
+              "host": ["{{baseUrl}}"],
+              "path": ["projects", ""]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Shortlists & Kanban Pipeline",
+      "item": [
+        {
+          "name": "Get Role Shortlist (Kanban)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{producerToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/shortlists/roles/{{roleId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["shortlists", "roles", "{{roleId}}"]
+            }
+          }
+        },
+        {
+          "name": "Add Candidate to Shortlist",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{producerToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role_id\": \"{{roleId}}\",\n  \"artist_id\": \"{{artistId}}\",\n  \"status\": \"Shortlisted\",\n  \"notes\": \"Top audition recording received; excellent stage command.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/shortlists/",
+              "host": ["{{baseUrl}}"],
+              "path": ["shortlists", ""]
+            }
+          }
+        },
+        {
+          "name": "Update Candidate Stage (Kanban Move)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{producerToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Contacted\",\n  \"notes\": \"Audition sides shared; meeting scheduled Saturday.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/shortlists/{{shortlistId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["shortlists", "{{shortlistId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Casting Copilot",
+      "item": [
+        {
+          "name": "Parse Natural Language Requirement",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{producerToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"prompt\": \"Marathi-speaking female actor from Pune or Mumbai with theatre experience for a short film.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/copilot/parse",
+              "host": ["{{baseUrl}}"],
+              "path": ["copilot", "parse"]
+            }
+          }
+        },
+        {
+          "name": "Match Talent against Criteria",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{producerToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"criteria\": {\n    \"profession\": \"Actor\",\n    \"gender\": \"Female\",\n    \"languages\": [\"Marathi\"],\n    \"locations\": [\"Pune\", \"Mumbai\"],\n    \"experience_types\": [\"theatre\"],\n    \"must_have\": [\"Actor\", \"Marathi\"],\n    \"nice_to_have\": [\"theatre\", \"Pune\"]\n  },\n  \"limit\": 5\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/copilot/match",
+              "host": ["{{baseUrl}}"],
+              "path": ["copilot", "match"]
+            }
+          }
+        },
+        {
+          "name": "Copilot Action (Draft Outreach)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{producerToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"action\": \"draft_outreach\",\n  \"params\": {\n    \"artist_ids\": [\"{{artistId}}\"],\n    \"project_title\": \"Sarangicha Sur\",\n    \"role_title\": \"Anandi (Lead)\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/copilot/actions",
+              "host": ["{{baseUrl}}"],
+              "path": ["copilot", "actions"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Messaging & Inbox",
+      "item": [
+        {
+          "name": "Get Conversation Threads",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{producerToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/messages/threads",
+              "host": ["{{baseUrl}}"],
+              "path": ["messages", "threads"]
+            }
+          }
+        },
+        {
+          "name": "Get Thread Messages",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{producerToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/messages/threads/{{contactId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["messages", "threads", "{{contactId}}"]
+            }
+          }
+        },
+        {
+          "name": "Send Audition Message",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{producerToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"receiver_id\": \"{{artistUserId}}\",\n  \"content\": \"Namaskar! Please find the scene breakdown attached for the reading.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/messages/",
+              "host": ["{{baseUrl}}"],
+              "path": ["messages", ""]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Administration & Moderation",
+      "item": [
+        {
+          "name": "List Platform Users",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/users?limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "users"]
+            }
+          }
+        },
+        {
+          "name": "Toggle User Status (Activate/Verify)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"is_active\": true,\n  \"is_verified\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/admin/users/{{userId}}/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "users", "{{userId}}", "status"]
+            }
+          }
+        },
+        {
+          "name": "List Safety Reports",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{adminToken}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/reports",
+              "host": ["{{baseUrl}}"],
+              "path": ["admin", "reports"]
+            }
+          }
+        },
+        {
+          "name": "List Sent Emails / Dev-Outbox",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/admin/emails", "host": ["{{baseUrl}}"], "path": ["admin", "emails"] }
+          }
+        },
+        {
+          "name": "List Verification Applications",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/admin/verifications", "host": ["{{baseUrl}}"], "path": ["admin", "verifications"] }
+          }
+        },
+        {
+          "name": "List System Audit Logs",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": { "raw": "{{baseUrl}}/admin/audit-logs", "host": ["{{baseUrl}}"], "path": ["admin", "audit-logs"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Payments, Coupons, UPI QR & Invoices",
+      "item": [
+        {
+          "name": "Get Payment Config",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/payments/config", "host": ["{{baseUrl}}"], "path": ["payments", "config"] }
+          }
+        },
+        {
+          "name": "Validate Coupon",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{artistToken}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"plan_id\": \"artist_pro\",\n  \"billing_cycle\": \"monthly\",\n  \"coupon_code\": \"MAHA10\"\n}" },
+            "url": { "raw": "{{baseUrl}}/payments/validate-coupon", "host": ["{{baseUrl}}"], "path": ["payments", "validate-coupon"] }
+          }
+        },
+        {
+          "name": "Create Payment Order (Pending + UPI QR)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{artistToken}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"plan_id\": \"artist_pro\",\n  \"billing_cycle\": \"monthly\",\n  \"coupon_code\": \"MAHA10\",\n  \"payment_method\": \"upi\",\n  \"accepted_terms\": true\n}" },
+            "url": { "raw": "{{baseUrl}}/payments/create-order", "host": ["{{baseUrl}}"], "path": ["payments", "create-order"] }
+          }
+        },
+        {
+          "name": "Simulate Mock Payment (PAYMENT_MODE=mock only)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{artistToken}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"order_id\": \"order_mock_example\",\n  \"outcome\": \"success\",\n  \"payment_method\": \"upi\"\n}" },
+            "url": { "raw": "{{baseUrl}}/payments/mock/simulate", "host": ["{{baseUrl}}"], "path": ["payments", "mock", "simulate"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Casting Calls, Auditions & Skill-Gap Coach",
+      "item": [
+        {
+          "name": "List Casting Calls",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{artistToken}}" }],
+            "url": { "raw": "{{baseUrl}}/casting-calls/", "host": ["{{baseUrl}}"], "path": ["casting-calls", ""] }
+          }
+        },
+        {
+          "name": "AI Skill-Gap Coach (Artist)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{artistToken}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"role_text\": \"Need Marathi actress trained in Lavani and classical theatre\"\n}" },
+            "url": { "raw": "{{baseUrl}}/copilot/skill-gap", "host": ["{{baseUrl}}"], "path": ["copilot", "skill-gap"] }
+          }
+        },
+        {
+          "name": "List My Auditions",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{artistToken}}" }],
+            "url": { "raw": "{{baseUrl}}/auditions/my", "host": ["{{baseUrl}}"], "path": ["auditions", "my"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "8. Learn & Teachers Directory",
+      "item": [
+        {
+          "name": "List Teachers",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/teachers/", "host": ["{{baseUrl}}"], "path": ["teachers", ""] }
+          }
+        },
+        {
+          "name": "Teacher Studio Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{teacherToken}}" }],
+            "url": { "raw": "{{baseUrl}}/teachers/me/dashboard", "host": ["{{baseUrl}}"], "path": ["teachers", "me", "dashboard"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "9. Shooting Locations & Venues",
+      "item": [
+        {
+          "name": "List Venues",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/venues/", "host": ["{{baseUrl}}"], "path": ["venues", ""] }
+          }
+        },
+        {
+          "name": "Venue Owner Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{venueToken}}" }],
+            "url": { "raw": "{{baseUrl}}/venues/owner/dashboard", "host": ["{{baseUrl}}"], "path": ["venues", "owner", "dashboard"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "10. Weekly Meetups & Notifications",
+      "item": [
+        {
+          "name": "List Meetups",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{artistToken}}" }],
+            "url": { "raw": "{{baseUrl}}/meetups/", "host": ["{{baseUrl}}"], "path": ["meetups", ""] }
+          }
+        },
+        {
+          "name": "List Notifications",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{artistToken}}" }],
+            "url": { "raw": "{{baseUrl}}/notifications/", "host": ["{{baseUrl}}"], "path": ["notifications", ""] }
+          }
+        }
+      ]
+    }
+  ]
+}

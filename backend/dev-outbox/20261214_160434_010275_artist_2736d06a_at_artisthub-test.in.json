@@ -1,0 +1,11 @@
+{
+  "to_email": "artist_2736d06a@artisthub-test.in",
+  "subject": "Welcome to ArtistHub, Artist Beta!",
+  "category": "welcome",
+  "delivery_mode": "dev_outbox",
+  "html_file": "20261214_160434_010275_artist_2736d06a_at_artisthub-test.in.html",
+  "has_attachment": false,
+  "attachment_filename": null,
+  "error": null,
+  "created_at": "2026-12-14T16:04:34.010275"
+}

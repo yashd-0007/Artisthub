@@ -1,0 +1,11 @@
+{
+  "to_email": "teacher_7017fbde@artisthub-e2e.in",
+  "subject": "Payment Receipt & Welcome to Featured Mentor \u2014 AH-INV-2026-0016",
+  "category": "payment_receipt",
+  "delivery_mode": "dev_outbox",
+  "html_file": "20261214_142108_668844_teacher_7017fbde_at_artisthub-e2e.in.html",
+  "has_attachment": true,
+  "attachment_filename": "AH-INV-2026-0016.pdf",
+  "error": null,
+  "created_at": "2026-12-14T14:21:08.668844"
+}

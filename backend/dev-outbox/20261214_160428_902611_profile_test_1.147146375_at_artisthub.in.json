@@ -1,0 +1,11 @@
+{
+  "to_email": "profile_test_1.147146375@artisthub.in",
+  "subject": "Welcome to ArtistHub, Pranav Joshi!",
+  "category": "welcome",
+  "delivery_mode": "dev_outbox",
+  "html_file": "20261214_160428_902611_profile_test_1.147146375_at_artisthub.in.html",
+  "has_attachment": false,
+  "attachment_filename": null,
+  "error": null,
+  "created_at": "2026-12-14T16:04:28.902611"
+}

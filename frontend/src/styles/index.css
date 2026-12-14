@@ -1,0 +1,294 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: #FAF6EE;
+    --surface: #FFFFFF;
+    --surface-2: #FFFBF3;
+    --ink: #1C1917;
+    --muted: #6B6258;
+    --accent: #E8A33D;
+    --accent-text: #B45F0A;
+    --accent-hover: #D4902A;
+    --maroon: #5B1A24;
+    --maroon-ink: #F5EBDD;
+    --line: #E3D3AE;
+    color-scheme: light;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0F0F10;
+    --surface: #1A1A1C;
+    --surface-2: #212124;
+    --ink: #F5F0E6;
+    --muted: #C8BEAD;
+    --accent: #E8A33D;
+    --accent-text: #F2A952;
+    --accent-hover: #D58B24;
+    --maroon: #2A1217;
+    --maroon-ink: #F5EBDD;
+    --line: #26262A;
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg);
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-serif {
+    font-family: 'Fraunces', 'Noto Serif Devanagari', Georgia, serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  html[lang="mr"] body,
+  html[lang="hi"] body {
+    font-family: 'Noto Sans Devanagari', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.6;
+  }
+
+  html[lang="mr"] h1,
+  html[lang="mr"] h2,
+  html[lang="mr"] h3,
+  html[lang="mr"] h4,
+  html[lang="mr"] .font-serif,
+  html[lang="hi"] h1,
+  html[lang="hi"] h2,
+  html[lang="hi"] h3,
+  html[lang="hi"] h4,
+  html[lang="hi"] .font-serif {
+    font-family: 'Noto Serif Devanagari', 'Fraunces', Georgia, serif;
+    line-height: 1.25;
+  }
+
+  /* Accessible focus indicators */
+  :focus-visible {
+    outline: 2px solid var(--accent-text);
+    outline-offset: 2px;
+  }
+
+  /* Custom subtle scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--line);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-text);
+  }
+}
+
+@layer utilities {
+  .bg-hero-glow {
+    background: radial-gradient(circle at 50% 25%, rgba(232, 163, 61, 0.12) 0%, rgba(250, 246, 238, 0) 70%);
+  }
+
+  .text-glow-accent {
+    text-shadow: 0 0 15px rgba(232, 163, 61, 0.35);
+  }
+
+  /* Cinematic Hero Animations */
+  @keyframes spotlightLeft {
+    0%, 100% {
+      transform: rotate(0deg) scale(1);
+      opacity: 0.65;
+    }
+    50% {
+      transform: rotate(10deg) scale(1.06);
+      opacity: 0.85;
+    }
+  }
+
+  @keyframes spotlightRight {
+    0%, 100% {
+      transform: rotate(0deg) scale(1);
+      opacity: 0.65;
+    }
+    50% {
+      transform: rotate(-12deg) scale(1.06);
+      opacity: 0.85;
+    }
+  }
+
+  @keyframes projectorFlicker {
+    0%, 100% {
+      opacity: 0.90;
+    }
+    20% {
+      opacity: 0.82;
+    }
+    40% {
+      opacity: 0.96;
+    }
+    60% {
+      opacity: 0.78;
+    }
+    80% {
+      opacity: 0.92;
+    }
+  }
+
+  @keyframes filmReelSpin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes tallyBlink {
+    0%, 100% {
+      opacity: 1;
+      filter: drop-shadow(0 0 5px rgba(239, 68, 68, 0.9));
+    }
+    50% {
+      opacity: 0.2;
+      filter: drop-shadow(0 0 1px rgba(239, 68, 68, 0.3));
+    }
+  }
+
+  @keyframes cameraBreathing {
+    0%, 100% {
+      transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-4px) rotate(0.4deg);
+    }
+  }
+
+  @keyframes clapperClap {
+    0%, 86%, 100% {
+      transform: rotate(-22deg);
+    }
+    89%, 93% {
+      transform: rotate(0deg);
+    }
+    96% {
+      transform: rotate(-22deg);
+    }
+  }
+
+  @keyframes filmMarqueeStraight {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  @keyframes filmFlickerPulse {
+    0%, 100% {
+      opacity: 0.42;
+    }
+    30% {
+      opacity: 0.38;
+    }
+    65% {
+      opacity: 0.45;
+    }
+    82% {
+      opacity: 0.40;
+    }
+  }
+
+  @keyframes filmScratches {
+    0%, 100% {
+      transform: translateX(0);
+      opacity: 0.12;
+    }
+    20% {
+      transform: translateX(40px);
+      opacity: 0.28;
+    }
+    45% {
+      transform: translateX(-25px);
+      opacity: 0.08;
+    }
+    70% {
+      transform: translateX(65px);
+      opacity: 0.22;
+    }
+  }
+
+  .animate-projector-flicker {
+    animation: projectorFlicker 4s ease-in-out infinite;
+  }
+
+  .animate-film-reel {
+    animation: filmReelSpin 14s linear infinite;
+    transform-box: fill-box;
+    transform-origin: center center;
+  }
+
+  .animate-tally-blink {
+    animation: tallyBlink 1.4s ease-in-out infinite;
+  }
+
+  .animate-camera-breathing {
+    animation: cameraBreathing 6s ease-in-out infinite;
+  }
+
+  .animate-clapper-clap {
+    animation: clapperClap 8s ease-in-out infinite;
+    transform-box: view-box;
+    transform-origin: 18px 39px;
+  }
+
+  .animate-film-marquee {
+    animation: filmMarqueeStraight 72s linear infinite;
+    will-change: transform;
+  }
+
+  .animate-film-flicker {
+    animation: filmFlickerPulse 6s ease-in-out infinite;
+    will-change: opacity;
+  }
+
+  .animate-scratches {
+    animation: filmScratches 6s steps(5) infinite;
+  }
+
+  .animate-spotlight-left {
+    animation: spotlightLeft 20s ease-in-out infinite;
+  }
+
+  .animate-spotlight-right {
+    animation: spotlightRight 24s ease-in-out infinite;
+  }
+
+  /* Tabular numbers for clean stats display */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Smooth ease-out motion with reduced motion support */
+  .ease-rich {
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

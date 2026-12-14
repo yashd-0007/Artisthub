@@ -1,0 +1,11 @@
+{
+  "to_email": "artist_40337a03@artisthub-e2e.in",
+  "subject": "Welcome to ArtistHub, Meera Performer!",
+  "category": "welcome",
+  "delivery_mode": "dev_outbox",
+  "html_file": "20261214_160432_241219_artist_40337a03_at_artisthub-e2e.in.html",
+  "has_attachment": false,
+  "attachment_filename": null,
+  "error": null,
+  "created_at": "2026-12-14T16:04:32.241219"
+}

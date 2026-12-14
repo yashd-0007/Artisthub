@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/icon-192.svg" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#5B1A24" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="ArtistHub - Discover authentic Indian and regional film and theatre talent, mentors, and shooting locations across Maharashtra." />
+    <title>ArtistHub — Discover Regional Performing Talent</title>
+
+    <!-- Zero-flash initial language detection -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('artisthub_lang');
+          if (!saved || ['en', 'mr', 'hi'].indexOf(saved) === -1) {
+            var navLang = (navigator.language || 'en').toLowerCase();
+            if (navLang.indexOf('mr') === 0) saved = 'mr';
+            else if (navLang.indexOf('hi') === 0) saved = 'hi';
+            else saved = 'en';
+          }
+          document.documentElement.lang = saved;
+        } catch (e) {
+          document.documentElement.lang = 'en';
+        }
+      })();
+    </script>
+
+    <!-- Google Fonts: Fraunces + Noto Serif Devanagari (Headings) & Inter + Noto Sans Devanagari (UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@300;400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body class="bg-bg text-ink font-sans antialiased selection:bg-accent selection:text-ink min-h-screen relative">
+    <!-- Faint paper grain overlay -->
+    <div class="fixed inset-0 pointer-events-none z-50 opacity-[0.035] bg-repeat bg-paper-grain" aria-hidden="true"></div>
+    <div id="root" class="relative z-0"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "to_email": "teacher_85f49ac9@artisthub-e2e.in",
+  "subject": "Welcome to ArtistHub, Guru Kulkarni!",
+  "category": "welcome",
+  "delivery_mode": "dev_outbox",
+  "html_file": "20261214_160431_542482_teacher_85f49ac9_at_artisthub-e2e.in.html",
+  "has_attachment": false,
+  "attachment_filename": null,
+  "error": null,
+  "created_at": "2026-12-14T16:04:31.542482"
+}

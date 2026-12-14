@@ -1,0 +1,11 @@
+{
+  "to_email": "actor_2.108781916@test.com",
+  "subject": "Welcome to ArtistHub, Test Actor!",
+  "category": "welcome",
+  "delivery_mode": "dev_outbox",
+  "html_file": "20261214_160429_863473_actor_2.108781916_at_test.com.html",
+  "has_attachment": false,
+  "attachment_filename": null,
+  "error": null,
+  "created_at": "2026-12-14T16:04:29.863473"
+}

@@ -1,0 +1,11 @@
+{
+  "to_email": "artist_42960753@artisthub-e2e.in",
+  "subject": "Payment Failed for Artist Pro \u2014 Order order_mock_1797258068_11e8f991ab",
+  "category": "payment_failed",
+  "delivery_mode": "dev_outbox",
+  "html_file": "20261214_142108_621604_artist_42960753_at_artisthub-e2e.in.html",
+  "has_attachment": false,
+  "attachment_filename": null,
+  "error": null,
+  "created_at": "2026-12-14T14:21:08.621604"
+}

@@ -1,0 +1,11 @@
+{
+  "to_email": "teacher_dcc116fd@artisthub-test.in",
+  "subject": "Welcome to ArtistHub, Role teacher!",
+  "category": "welcome",
+  "delivery_mode": "dev_outbox",
+  "html_file": "20261214_160433_442015_teacher_dcc116fd_at_artisthub-test.in.html",
+  "has_attachment": false,
+  "attachment_filename": null,
+  "error": null,
+  "created_at": "2026-12-14T16:04:33.442015"
+}

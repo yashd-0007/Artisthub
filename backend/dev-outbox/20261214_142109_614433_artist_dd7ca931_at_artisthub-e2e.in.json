@@ -1,0 +1,11 @@
+{
+  "to_email": "artist_dd7ca931@artisthub-e2e.in",
+  "subject": "Audition Invite: Lead Screen Test",
+  "category": "audition_reminder",
+  "delivery_mode": "dev_outbox",
+  "html_file": "20261214_142109_614433_artist_dd7ca931_at_artisthub-e2e.in.html",
+  "has_attachment": false,
+  "attachment_filename": null,
+  "error": null,
+  "created_at": "2026-12-14T14:21:09.614433"
+}

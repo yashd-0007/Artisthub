@@ -1,0 +1,11 @@
+{
+  "to_email": "artist_336af103@artisthub-e2e.in",
+  "subject": "Payment Receipt & Welcome to Artist Pro \u2014 AH-INV-2026-0011",
+  "category": "payment_receipt",
+  "delivery_mode": "dev_outbox",
+  "html_file": "20261214_141927_683291_artist_336af103_at_artisthub-e2e.in.html",
+  "has_attachment": true,
+  "attachment_filename": "AH-INV-2026-0011.pdf",
+  "error": null,
+  "created_at": "2026-12-14T14:19:27.683291"
+}

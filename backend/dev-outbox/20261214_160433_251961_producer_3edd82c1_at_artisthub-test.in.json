@@ -1,0 +1,11 @@
+{
+  "to_email": "producer_3edd82c1@artisthub-test.in",
+  "subject": "Welcome to ArtistHub, Role producer!",
+  "category": "welcome",
+  "delivery_mode": "dev_outbox",
+  "html_file": "20261214_160433_251961_producer_3edd82c1_at_artisthub-test.in.html",
+  "has_attachment": false,
+  "attachment_filename": null,
+  "error": null,
+  "created_at": "2026-12-14T16:04:33.251961"
+}
