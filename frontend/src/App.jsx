@@ -128,7 +128,7 @@ export const App = () => {
     <AuthProvider>
       <LanguageProvider>
         <ToastProvider>
-          <BrowserRouter>
+          <BrowserRouter basename={import.meta.env.BASE_URL}>
           <RouteTitleManager />
           <div className="min-h-screen flex flex-col bg-bg text-ink">
             <Navbar />
