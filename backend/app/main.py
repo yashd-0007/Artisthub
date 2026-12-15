@@ -73,6 +73,14 @@ app.mount("/uploads", StaticFiles(directory=uploads_dir), name="uploads")
 
 # Mount API V1 routes
 app.include_router(api_router, prefix=settings.API_V1_STR)
+
+@app.middleware("http")
+async def add_security_headers(request: Request, call_next):
+    response = await call_next(request)
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("X-Frame-Options", "DENY")
+    response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+    return response
 from app.api.v1.ws import router as ws_router
 app.include_router(ws_router, prefix=settings.API_V1_STR)
 app.include_router(ws_router)

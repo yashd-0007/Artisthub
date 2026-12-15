@@ -709,6 +709,54 @@ class ApiClient {
       body: { text, target_lang: targetLang },
     });
   }
+
+  // Producer Management & Production Tracking System
+  async getProductionOverview(productionId) {
+    const q = productionId ? `?production_id=${encodeURIComponent(productionId)}` : '';
+    return this.request(`/production-ops/overview${q}`);
+  }
+  async createProductionOps(data) {
+    return this.request('/production-ops/productions', { method: 'POST', body: data });
+  }
+  async addCastMember(data) {
+    return this.request('/production-ops/cast', { method: 'POST', body: data });
+  }
+  async recordCastPayment(castId, data) {
+    return this.request(`/production-ops/cast/${castId}/payments`, { method: 'POST', body: data });
+  }
+  async createScheduleOps(data) {
+    return this.request('/production-ops/schedules', { method: 'POST', body: data });
+  }
+  async setAvailabilityOps(data) {
+    return this.request('/production-ops/availability', { method: 'POST', body: data });
+  }
+  async createVenueOps(data) {
+    return this.request('/production-ops/venues', { method: 'POST', body: data });
+  }
+  async addExpenseOps(data) {
+    return this.request('/production-ops/expenses', { method: 'POST', body: data });
+  }
+  async addCrewOps(data) {
+    return this.request('/production-ops/crew', { method: 'POST', body: data });
+  }
+  async addTaskOps(data) {
+    return this.request('/production-ops/tasks', { method: 'POST', body: data });
+  }
+  async updateTaskStatusOps(taskId, status) {
+    return this.request(`/production-ops/tasks/${taskId}?status=${encodeURIComponent(status)}`, { method: 'PATCH' });
+  }
+  async addDocumentOps(data) {
+    return this.request('/production-ops/documents', { method: 'POST', body: data });
+  }
+  async getCalendarOps(productionId, eventType = 'all') {
+    const p = new URLSearchParams();
+    if (productionId) p.set('production_id', productionId);
+    if (eventType) p.set('event_type', eventType);
+    return this.request(`/production-ops/calendar?${p.toString()}`);
+  }
+  async quickSearchOps(q) {
+    return this.request(`/production-ops/search?q=${encodeURIComponent(q)}`);
+  }
 }
 
 export const api = new ApiClient();

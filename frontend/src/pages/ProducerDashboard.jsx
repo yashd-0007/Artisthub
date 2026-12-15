@@ -20,6 +20,7 @@ import {
   Layers
 } from 'lucide-react';
 import api from '../services/api';
+import { ProductionOpsSuite } from '../components/producer/ProductionOpsSuite';
 
 export const ProducerDashboard = () => {
   const { user } = useAuth();
@@ -87,6 +88,9 @@ export const ProducerDashboard = () => {
           </Button>
         </div>
       </div>
+
+      {/* Production Management & Tracking Suite */}
+      <ProductionOpsSuite />
 
       {/* Metrics Row */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">

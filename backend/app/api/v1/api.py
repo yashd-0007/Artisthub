@@ -17,6 +17,8 @@ from app.api.v1 import (
     meetups,
     reviews,
     notifications,
+    production_ops,
+    trust_safety,
 )
 
 api_router = APIRouter()
@@ -37,4 +39,6 @@ api_router.include_router(venues.router, prefix="/venues", tags=["Shooting Locat
 api_router.include_router(meetups.router, prefix="/meetups", tags=["Weekly & Community Meetups"])
 api_router.include_router(reviews.router, prefix="/reviews", tags=["Verified Reviews & Ratings"])
 api_router.include_router(notifications.router, tags=["Notifications, Global Search & Community Updates"])
+api_router.include_router(production_ops.router, prefix="/production-ops", tags=["Producer Management & Production Ops"])
+api_router.include_router(trust_safety.router, prefix="/trust", tags=["Trust, Safety & Verification"])
 api_router.include_router(admin.router, prefix="/admin", tags=["Admin Panel"])

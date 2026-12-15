@@ -20,6 +20,7 @@ import { Privacy } from './pages/Privacy';
 import { Terms } from './pages/Terms';
 import { Pricing } from './pages/Pricing';
 import { RefundPolicy } from './pages/RefundPolicy';
+import { SafetyCentre } from './pages/SafetyCentre';
 
 // Billing Page (Protected)
 import { Billing } from './pages/Billing';
@@ -113,7 +114,51 @@ const RouteTitleManager = () => {
     else if (path === '/500') key = 'serverError';
     else if (path === '/404') key = 'notFound';
 
-    document.title = t(`routeTitles.${key}`);
+    const FALLBACK_TITLES = {
+      default: 'ArtistHub',
+      home: 'ArtistHub | Maharashtra & Regional Talent',
+      discover: 'Browse Talent | ArtistHub',
+      artistProfile: 'Artist Profile | ArtistHub',
+      howItWorks: 'How It Works | ArtistHub',
+      about: 'About | ArtistHub',
+      contact: 'Contact | ArtistHub',
+      privacy: 'Privacy Policy | ArtistHub',
+      terms: 'Terms of Service | ArtistHub',
+      pricing: 'Pricing & Plans | ArtistHub',
+      billing: 'Billing | ArtistHub',
+      refundPolicy: 'Refund Policy | ArtistHub',
+      login: 'Sign In | ArtistHub',
+      register: 'Join Ensemble | ArtistHub',
+      forgotPassword: 'Forgot Password | ArtistHub',
+      resetPassword: 'Reset Password | ArtistHub',
+      verifyEmail: 'Verify Email | ArtistHub',
+      artistDashboard: 'My Studio | ArtistHub',
+      artistAvailability: 'Availability | ArtistHub',
+      artistSettings: 'Account Settings | ArtistHub',
+      producerDashboard: 'Casting Desk | ArtistHub',
+      projects: 'Projects | ArtistHub',
+      projectRole: 'Role Kanban | ArtistHub',
+      projectDetail: 'Project Details | ArtistHub',
+      savedArtists: 'Saved Talent | ArtistHub',
+      producerSettings: 'Producer Settings | ArtistHub',
+      messages: 'Messages | ArtistHub',
+      notifications: 'Notifications | ArtistHub',
+      castingCalls: 'Casting Calls | ArtistHub',
+      auditions: 'Auditions | ArtistHub',
+      learn: 'Learn | ArtistHub',
+      locations: 'Locations | ArtistHub',
+      meetups: 'Meetups | ArtistHub',
+      meProfile: 'My Profile | ArtistHub',
+      teacherDashboard: 'Classroom | ArtistHub',
+      venueDashboard: 'Locations Desk | ArtistHub',
+      admin: 'Admin Control Room | ArtistHub',
+      forbidden: 'Access Restricted | ArtistHub',
+      serverError: 'Server Error | ArtistHub',
+      notFound: 'Page Not Found | ArtistHub',
+    };
+
+    const resolvedTitle = t(`routeTitles.${key}`, FALLBACK_TITLES[key] || 'ArtistHub');
+    document.title = resolvedTitle.startsWith('routeTitles.') ? (FALLBACK_TITLES[key] || 'ArtistHub') : resolvedTitle;
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) {
       metaDesc.setAttribute('content', t('routeTitles.metaDescription'));
@@ -160,6 +205,7 @@ export const App = () => {
                 <Route path="/terms" element={<Terms />} />
                 <Route path="/pricing" element={<Pricing />} />
                 <Route path="/refund-policy" element={<RefundPolicy />} />
+              <Route path="/safety" element={<SafetyCentre />} />
 
                 {/* Billing (Shared Protected: all 5 roles) */}
                 <Route
